@@ -3,8 +3,10 @@ import requests
 import pandas as pd
 from sdtp import RowTable
 
-# 1. Internal K8S Path & Auth
-PUBLISH_URL = "http://galyleo-service.jhub-kct-free.svc.cluster.local:5000/services/galyleo/publish_data"
+# 1. Galyleo Service URL & Auth
+# The Hub sets GALYLEO_SERVER in every Galyleo notebook server to this Hub's
+# Galyleo Service, so this works unchanged on any Hub.
+PUBLISH_URL = f"{os.environ['GALYLEO_SERVER']}/publish_data"
 API_TOKEN = os.getenv('JUPYTERHUB_API_TOKEN')
 
 # 2. Global Station IDs for 2023
